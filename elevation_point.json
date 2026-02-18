@@ -1,0 +1,553 @@
+{
+  "title": "地形だけ地図",
+  "group": [
+    {
+      "id": "back",
+      "title": "道路等より下に描画",
+      "editZIndex": true
+    },
+    {
+      "id": "building",
+      "title": "建物",
+      "zoom": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17],
+      "editZIndex": true
+    },
+    {
+      "id": "building-back",
+      "title": "building-back",
+      "zoom": [14, 15, 16],
+      "additional-filter": ["any", ["==", "lvOrder", 0], ["!has", "lvOrder"]]
+    },
+    {
+      "id": "boundary-group",
+      "title": "行政界",
+      "zoom": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+      "editZIndex": true
+    },
+    {
+      "id": "road-outline",
+      "title": "道路",
+      "zoom": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+      "filter": [["==", "line-role", "outline"]]
+    },
+    {
+      "id": "road-railway-00",
+      "title": "道路-鉄道",
+      "zoom": [14, 15, 16],
+      "hasOutline": true,
+      "editZIndex": true
+    },
+    {
+      "id": "road-railway-bridge-00",
+      "title": "道路-鉄道-橋",
+      "zoom": [14, 15, 16],
+      "hasOutline": true,
+      "editZIndex": true
+    },
+    {
+      "id": "road-front",
+      "title": "road-front",
+      "zoom": [14, 15, 16],
+      "hasOutline": false
+    },
+    {
+      "id": "road12-14-1",
+      "title": "都道府県道12-14",
+      "zoom": [8, 9, 10, 11, 12, 13]
+    },
+    {
+      "id": "road12-14-2",
+      "title": "国道12-14",
+      "zoom": [8, 9, 10, 11, 12, 13]
+    },
+    {
+      "id": "railway12-14",
+      "title": "鉄道12-14",
+      "zoom": [8, 9, 10, 11, 12, 13]
+    },
+    {
+      "id": "road12-14-3",
+      "title": "高速道路12-14",
+      "zoom": [8, 9, 10, 11, 12, 13]
+    },
+    {
+      "id": "railway",
+      "title": "鉄道",
+      "zoom": [4, 5, 6, 7, 17],
+      "filter": [["!=", "line-role", "outline"]]
+    },
+    {
+      "id": "road",
+      "title": "道路",
+      "zoom": [4, 5, 6, 7, 17],
+      "filter": [["!=", "line-role", "outline"]]
+    },
+    {
+      "id": "building-front",
+      "title": "building-front",
+      "zoom": [14, 15, 16],
+      "additional-filter": ["==", "lvOrder", 4]
+    },
+    {
+      "id": "front",
+      "title": "人工水路（空間）",
+      "editZIndex": true
+    },
+    {
+      "id": "symbol",
+      "title": "シンボル",
+      "editZIndex": true
+    },
+    {
+      "id": "label",
+      "title": "ラベル",
+      "editZIndex": true
+    },
+    {
+      "id": "gcp",
+      "title": "電子基準点",
+      "editZIndex": true
+    }
+  ],
+  "list": [
+    {
+      "title": "標高",
+      "type": "directory",
+      "list": [
+        {
+          "title": "標高点",
+          "filter": ["all", ["==", "ftCode", 57221]],
+          "type": "item",
+          "group": ["symbol"],
+          "list": [
+            {
+              "minzoom": 6,
+              "maxzoom": 7,
+              "type": "layer",
+              "source-layer": "elevation",
+              "list": [
+                {
+                  "minzoom": 6,
+                  "maxzoom": 7,
+                  "type": "symbol",
+                  "source-layer": "elevation",
+                  "info": {
+                    "text-field": "alti",
+                    "text-vertical-field": "arrng",
+                    "text-rotate-field": "arrngAgl",
+                    "text-anchor-field": "dspPos"
+                  },
+                  "draw": {
+                    "text-color": "rgba(0,0,0,1)",
+                    "text-halo-color": "rgba(255,255,255,1)",
+                    "text-halo-width": 1,
+                    "icon-size": 0.3,
+                    "icon-image": "標高点-500",
+                    "text-size": 9,
+                    "text-offset": [0.5, -0.1],
+                    "text-allow-overlap": true,
+                    "icon-allow-overlap": true,
+                    "text-rotate": "auto",
+                    "text-anchor": "auto",
+                    "icon-pitch-alignment": "viewport",
+                    "icon-rotation-alignment": "viewport",
+                    "text-vertical": "auto",
+                    "text-pitch-alignment": "viewport",
+                    "text-rotation-alignment": "viewport",
+                    "text-visible": true,
+                    "icon-visible": true,
+                    "icon-group": "std"
+                  }
+                }
+              ],
+              "visible": true
+            }
+          ]
+        },
+        {
+          "title": "標高点（測点）",
+          "type": "item",
+          "group": ["symbol"],
+          "list": [
+            {
+              "minzoom": 9,
+              "maxzoom": 10,
+              "filter": ["all", ["==", "ftCode", 7201]],
+              "type": "layer",
+              "source-layer": "elevation",
+              "list": [
+                {
+                  "minzoom": 9,
+                  "maxzoom": 10,
+                  "type": "symbol",
+                  "source-layer": "elevation",
+                  "info": {
+                    "text-field": "alti"
+                  },
+                  "draw": {
+                    "text-color": "rgba(0,0,0,1)",
+                    "text-halo-color": "rgba(255,255,255,1)",
+                    "text-halo-width": 1,
+                    "icon-image": "標高点（測点）-20",
+                    "text-anchor": "left",
+                    "text-offset": [0.6, -0.2],
+                    "icon-pitch-alignment": "viewport",
+                    "icon-rotation-alignment": "viewport",
+                    "text-pitch-alignment": "viewport",
+                    "text-rotation-alignment": "viewport",
+                    "text-visible": true,
+                    "icon-visible": true,
+                    "text-rotate": "auto",
+                    "text-vertical": "auto",
+                    "icon-group": "std",
+                    "icon-size": 0.4,
+                    "text-size": {
+                      "stops": [
+                        [9, 10],
+                        [11, 15]
+                      ]
+                    }
+                  }
+                }
+              ],
+              "visible": true
+            },
+            {
+              "minzoom": 12,
+              "maxzoom": 13,
+              "filter": ["all", ["==", "ftCode", 7201]],
+              "type": "layer",
+              "source-layer": "elevation",
+              "list": [
+                {
+                  "minzoom": 12,
+                  "maxzoom": 13,
+                  "type": "symbol",
+                  "source-layer": "elevation",
+                  "info": {
+                    "text-field": "alti"
+                  },
+                  "draw": {
+                    "text-color": "rgba(0,0,0,1)",
+                    "text-halo-color": "rgba(255,255,255,1)",
+                    "text-halo-width": 1,
+                    "icon-image": "標高点（測点）-20",
+                    "text-anchor": "left",
+                    "text-offset": [0.6, -0.2],
+                    "icon-pitch-alignment": "viewport",
+                    "icon-rotation-alignment": "viewport",
+                    "text-pitch-alignment": "viewport",
+                    "text-rotation-alignment": "viewport",
+                    "text-visible": true,
+                    "icon-visible": true,
+                    "text-rotate": "auto",
+                    "text-vertical": "auto",
+                    "icon-group": "std",
+                    "text-size": {
+                      "stops": [
+                        [12, 15],
+                        [14, 20]
+                      ]
+                    },
+                    "icon-size": {
+                      "stops": [
+                        [12, 0.7],
+                        [14, 1]
+                      ]
+                    }
+                  }
+                }
+              ],
+              "visible": true
+            },
+            {
+              "minzoom": 14,
+              "maxzoom": 16,
+              "type": "layer",
+              "source-layer": "elevation",
+              "list": [
+                {
+                  "minzoom": 14,
+                  "maxzoom": 16,
+                  "filter": ["all", ["==", "alti", 3776]],
+                  "type": "symbol",
+                  "source-layer": "elevation",
+                  "info": {
+                    "text-field": "alti"
+                  },
+                  "draw": {
+                    "text-color": "rgba(0,0,0,1)",
+                    "text-halo-color": "rgba(255,255,255,1)",
+                    "text-halo-width": 1,
+                    "icon-image": "標高点（測点）",
+                    "text-anchor": "left",
+                    "text-offset": [-2.7, 0],
+                    "text-allow-overlap": true,
+                    "icon-allow-overlap": true,
+                    "icon-pitch-alignment": "viewport",
+                    "icon-rotation-alignment": "viewport",
+                    "text-pitch-alignment": "viewport",
+                    "text-rotation-alignment": "viewport",
+                    "text-visible": true,
+                    "icon-visible": true,
+                    "text-rotate": "auto",
+                    "text-vertical": "auto",
+                    "icon-group": "std",
+                    "text-size": {
+                      "stops": [
+                        [14, 10],
+                        [15, 18],
+                        [16, 30],
+                        [17, 30]
+                      ]
+                    },
+                    "icon-size": {
+                      "stops": [
+                        [14, 0.4],
+                        [15, 0.8],
+                        [16, 1],
+                        [17, 1]
+                      ]
+                    }
+                  }
+                },
+                {
+                  "minzoom": 14,
+                  "maxzoom": 16,
+                  "filter": ["all", ["!=", "alti", 3776]],
+                  "type": "symbol",
+                  "source-layer": "elevation",
+                  "info": {
+                    "text-field": "alti"
+                  },
+                  "draw": {
+                    "text-color": "rgba(0,0,0,1)",
+                    "text-halo-color": "rgba(255,255,255,1)",
+                    "text-halo-width": 1,
+                    "icon-image": "標高点（測点）",
+                    "text-anchor": "left",
+                    "text-offset": [0.6, -0.2],
+                    "icon-pitch-alignment": "viewport",
+                    "icon-rotation-alignment": "viewport",
+                    "text-pitch-alignment": "viewport",
+                    "text-rotation-alignment": "viewport",
+                    "text-visible": true,
+                    "icon-visible": true,
+                    "text-rotate": "auto",
+                    "text-vertical": "auto",
+                    "icon-group": "std",
+                    "text-size": {
+                      "stops": [
+                        [14, 15],
+                        [17, 30]
+                      ]
+                    },
+                    "icon-size": {
+                      "stops": [
+                        [14, 0.6],
+                        [17, 1]
+                      ]
+                    }
+                  }
+                }
+              ],
+              "visible": true
+            }
+          ]
+        },
+        {
+          "title": "火山",
+          "type": "directory",
+          "list": [
+            {
+              "title": "火山（アイコン）",
+              "filter": ["all", ["==", "ftCode", 7221]],
+              "type": "item",
+              "group": ["symbol"],
+              "list": [
+                {
+                  "minzoom": 8,
+                  "maxzoom": 10,
+                  "type": "layer",
+                  "source-layer": "elevation",
+                  "list": [
+                    {
+                      "minzoom": 8,
+                      "maxzoom": 10,
+                      "type": "symbol",
+                      "source-layer": "elevation",
+                      "info": {},
+                      "draw": {
+                        "text-color": "rgba(0,0,0,1)",
+                        "text-halo-color": "rgba(255,255,255,1)",
+                        "text-halo-width": 1,
+                        "icon-size": 0.4,
+                        "icon-image": "火山-20",
+                        "icon-pitch-alignment": "viewport",
+                        "icon-rotation-alignment": "viewport",
+                        "icon-group": "std",
+                        "text-pitch-alignment": "auto",
+                        "text-rotation-alignment": "auto",
+                        "text-offset": "auto",
+                        "text-visible": false,
+                        "icon-visible": true,
+                        "text-rotate": "auto",
+                        "text-anchor": "auto"
+                      }
+                    }
+                  ],
+                  "visible": true
+                }
+              ]
+            },
+            {
+              "title": "火山（標高）",
+              "filter": [
+                "all",
+                ["==", ["get", "ftCode"], 7221],
+                [">", ["get", "alti"], 0]
+              ],
+              "type": "item",
+              "group": ["symbol"],
+              "list": [
+                {
+                  "minzoom": 8,
+                  "maxzoom": 10,
+                  "type": "layer",
+                  "source-layer": "elevation",
+                  "list": [
+                    {
+                      "minzoom": 8,
+                      "maxzoom": 10,
+                      "type": "symbol",
+                      "source-layer": "elevation",
+                      "info": {
+                        "text-field": "alti",
+                        "text-anchor-field": "dspPos"
+                      },
+                      "draw": {
+                        "text-color": "rgba(0,0,0,1)",
+                        "text-halo-color": "rgba(255,255,255,1)",
+                        "text-halo-width": 1,
+                        "text-offset": [1.5, -0.5],
+                        "text-allow-overlap": true,
+                        "text-anchor": "auto",
+                        "text-pitch-alignment": "viewport",
+                        "text-rotation-alignment": "viewport",
+                        "text-visible": true,
+                        "text-rotate": "auto",
+                        "text-vertical": "auto",
+                        "icon-pitch-alignment": "auto",
+                        "icon-rotation-alignment": "auto",
+                        "icon-visible": false,
+                        "text-size": {
+                          "stops": [
+                            [8, 8],
+                            [11, 15]
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "visible": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "水面標高",
+          "filter": ["all", ["==", "ftCode", 7701]],
+          "type": "item",
+          "group": ["symbol"],
+          "list": [
+            {
+              "minzoom": 14,
+              "maxzoom": 16,
+              "type": "layer",
+              "source-layer": "elevation",
+              "list": [
+                {
+                  "minzoom": 14,
+                  "maxzoom": 16,
+                  "type": "symbol",
+                  "source-layer": "elevation",
+                  "info": {
+                    "text-field": "altiDpth"
+                  },
+                  "draw": {
+                    "icon-size": 0.7,
+                    "icon-image": "水面標高-20",
+                    "text-size": 12,
+                    "text-anchor": "center",
+                    "icon-pitch-alignment": "viewport",
+                    "icon-rotation-alignment": "viewport",
+                    "text-pitch-alignment": "viewport",
+                    "text-rotation-alignment": "viewport",
+                    "text-visible": true,
+                    "icon-visible": true,
+                    "text-rotate": "auto",
+                    "text-vertical": "auto",
+                    "icon-group": "std",
+                    "text-offset": "auto"
+                  }
+                }
+              ],
+              "visible": true
+            }
+          ]
+        },
+        {
+          "title": "水深",
+          "filter": ["all", ["==", "ftCode", 7711]],
+          "type": "item",
+          "group": ["symbol"],
+          "list": [
+            {
+              "minzoom": 14,
+              "maxzoom": 16,
+              "type": "layer",
+              "source-layer": "elevation",
+              "list": [
+                {
+                  "minzoom": 14,
+                  "maxzoom": 16,
+                  "type": "symbol",
+                  "source-layer": "elevation",
+                  "info": {
+                    "text-field": "altiDpth"
+                  },
+                  "draw": {
+                    "text-color": "rgba(20,90,255,1)",
+                    "text-halo-width": 0.5,
+                    "icon-size": 1,
+                    "icon-image": "水深-20",
+                    "text-anchor": "left",
+                    "text-offset": [0.6, -0.2],
+                    "icon-pitch-alignment": "viewport",
+                    "icon-rotation-alignment": "viewport",
+                    "text-pitch-alignment": "viewport",
+                    "text-rotation-alignment": "viewport",
+                    "text-visible": true,
+                    "icon-visible": true,
+                    "text-rotate": "auto",
+                    "text-vertical": "auto",
+                    "icon-group": "std",
+                    "text-size": {
+                      "stops": [
+                        [14, 12],
+                        [16, 16]
+                      ]
+                    }
+                  }
+                }
+              ],
+              "visible": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "maxNativeZoom": 16
+}
